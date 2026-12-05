@@ -39,8 +39,8 @@ function renderLoginPage(message = '', env = {}) {
   <title>管理员登录 · ${siteName}</title>
   <meta name="theme-color" content="#f6f4fb">
   <link rel="icon" href="/favicon.svg?v=148aafdf" type="image/svg+xml">
-  <link rel="stylesheet" href="/css/login.css?v=df800e2a">
-  <script src="/js/login.js?v=7eee2a4b" defer></script>
+  <link rel="stylesheet" href="/css/login.css?v=5a8cff09">
+  <script src="/js/login.js?v=72d49e8f" defer></script>
   ${turnstileScript}
 </head>
 <body>

@@ -28,7 +28,12 @@ playwright/.cache/
 .codex/
 .claude/
 .kiro/
-.github/
+.github/*
+!.github/workflows/
+.github/workflows/*
+!.github/workflows/extension-release.yml
+!.github/workflows/sync-and-deploy.yml
+!.github/workflows/upstream-sync.yml
 .agent/
 .roo/
 .zcode/

@@ -6,18 +6,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>书签管理页面</title>
   <link rel="icon" href="/favicon.svg?v=148aafdf" type="image/svg+xml">
-  <link rel="stylesheet" href="/css/admin-layout.css?v=768f9ade" />
-  <link rel="stylesheet" href="/css/admin-forms.css?v=620b108f" />
-  <link rel="stylesheet" href="/css/admin-card-options.css?v=32c2dfc2" />
-  <link rel="stylesheet" href="/css/admin-preview-shell.css?v=dd018be2" />
-  <link rel="stylesheet" href="/css/admin-preview-controls.css?v=2fbbc84e" />
-  <link rel="stylesheet" href="/css/admin-preview-cards.css?v=ec41ebfe" />
-  <link rel="stylesheet" href="/css/admin-settings-modal.css?v=4834a690" />
-  <link rel="stylesheet" href="/css/admin-card-preview.css?v=844c2ebb" />
-  <link rel="stylesheet" href="/css/admin-feedback.css?v=7f73bd85" />
-  <link rel="stylesheet" href="/css/admin-dropdown.css?v=a8270a59" />
-  <link rel="stylesheet" href="/css/tailwind.min.css?v=eb523845">
-  <link rel="stylesheet" href="/css/admin-graph.css?v=72c66d0d" />
+  <link rel="stylesheet" href="/css/admin-layout.css?v=42e6c65a" />
+  <link rel="stylesheet" href="/css/admin-forms.css?v=8c2336a2" />
+  <link rel="stylesheet" href="/css/admin-card-options.css?v=55b9995c" />
+  <link rel="stylesheet" href="/css/admin-preview-shell.css?v=82413550" />
+  <link rel="stylesheet" href="/css/admin-preview-controls.css?v=7fa6812c" />
+  <link rel="stylesheet" href="/css/admin-preview-cards.css?v=d0d0a9b0" />
+  <link rel="stylesheet" href="/css/admin-settings-modal.css?v=aa21a839" />
+  <link rel="stylesheet" href="/css/admin-card-preview.css?v=ebc1ba0a" />
+  <link rel="stylesheet" href="/css/admin-feedback.css?v=15b4dada" />
+  <link rel="stylesheet" href="/css/admin-dropdown.css?v=9efddb85" />
+  <link rel="stylesheet" href="/css/tailwind.min.css?v=a29e9130">
+  <link rel="stylesheet" href="/css/admin-graph.css?v=06182517" />
 </head>
 
 <body>
@@ -627,6 +627,7 @@
             <button class="settings-tab-btn" data-tab="wallpaper-settings">壁纸</button>
             <button class="settings-tab-btn" data-tab="ai-settings">AI</button>
             <button class="settings-tab-btn" data-tab="backup-settings">备份</button>
+            <button class="settings-tab-btn" data-tab="sync-settings">同步</button>
           </div>
 
           <!-- 首页设置内容 -->
@@ -1439,6 +1440,37 @@
             </div>
           </div>
 
+          <div id="sync-settings" class="settings-tab-content">
+            <div class="form-group-stack">
+              <label for="syncConnectionName" class="form-label-icon">连接名称</label>
+              <input id="syncConnectionName" class="form-input" maxlength="80" placeholder="例如：家里的 Edge" autocomplete="off">
+              <button id="syncCreateBtn" type="button" class="button-secondary">生成授权码</button>
+              <div id="syncPairing" hidden>
+                <label for="syncSiteUrl" class="form-label-icon">本站地址</label>
+                <input id="syncSiteUrl" class="form-input" readonly>
+                <label for="syncToken" class="form-label-icon">授权码（仅显示这一次）</label>
+                <input id="syncToken" type="password" class="form-input" readonly autocomplete="off">
+                <button id="syncCopyBtn" type="button" class="button-secondary">复制授权码</button>
+                <p class="form-hint">每个浏览器安装和所选文件夹组使用独立连接。更换文件夹请生成新的授权码。</p>
+              </div>
+            </div>
+            <p id="syncStatus" class="form-hint" role="status" aria-live="polite"></p>
+            <div class="batch-actions-section" style="margin-top: 1rem;">
+              <button id="syncRefreshBtn" type="button" class="button-secondary">刷新连接列表</button>
+              <div id="syncConnections"></div>
+            </div>
+            <section class="batch-actions-section pt-3">
+              <h4 class="text-sm font-bold text-gray-700">同步说明</h4>
+              <ol class="form-hint" style="list-style: decimal; padding-inline-start: 1.25rem;">
+                <li>下载扩展：<a id="syncExtensionDownload" href="https://github.com/jy02739244/iori-nav/releases" target="_blank" rel="noopener noreferrer" style="text-decoration: underline;">GitHub 下载</a><span id="syncExtensionVersion"></span> / <a href="/downloads/iori-nav-chrome.zip" download style="text-decoration: underline;">本站打包版</a>。解压后，在 Chrome / Edge 的扩展管理页开启「开发者模式」，点「加载已解压的扩展程序」。</li>
+                <li>在上方生成授权码，在扩展中填写本站地址和授权码，选择同步文件夹（含子文件夹）。新浏览器也可点「从站点选择分类」创建文件夹。</li>
+                <li>保存连接，点「预览合并」并确认，开启双向同步。第一版升级后也需重新确认。</li>
+              </ol>
+              <p class="form-hint">浏览器书签改动会自动同步；扩展默认每 5 分钟检查站点变更，也可在扩展设置中改为 10、30 或 60 分钟。</p>
+              <p class="form-hint">更新扩展：等同步结束后暂时停用扩展，用新版覆盖原目录，再启用并重新加载；不要卸载重装。</p>
+            </section>
+          </div>
+
           <!-- 备份设置内容 -->
           <div id="backup-settings" class="settings-tab-content">
             <div class="form-group-stack">
@@ -1788,35 +1820,36 @@
     </div>
   </div>
 
-  <script src="/js/admin-shared.js?v=960cc5f8"></script>
-  <script src="/js/admin-cache.js?v=d2b18dcc"></script>
-  <script src="/js/admin-bookmark-list.js?v=9deeeebf"></script>
-  <script src="/js/admin-pending.js?v=7f83a073"></script>
-  <script src="/js/home-graph-engine.js?v=f708ca3a"></script>
-  <script src="/js/admin-graph.js?v=ab94f17a"></script>
-  <script src="/js/admin-tabs.js?v=0e32daf2"></script>
-  <script src="/js/admin-bookmark-privacy.js?v=cb0fbe1c"></script>
-  <script src="/js/admin.js?v=99dc278e"></script>
-  <script src="/js/admin-categories.js?v=6ee07657"></script>
-  <script src="/js/admin-bookmarks.js?v=2c52bc54"></script>
-  <script src="/js/admin-batch.js?v=57a87ebd"></script>
-  <script src="/js/wallpaper-defaults.js?v=7eebee6d"></script>
-  <script src="/js/admin-settings-defaults.js?v=7ca7cfeb"></script>
-  <script src="/js/admin-settings-form.js?v=79efc650"></script>
-  <script src="/js/admin-settings-core.js?v=d7a2d93f"></script>
-  <script src="/js/admin-settings-preview-shared.js?v=f036607b"></script>
-  <script src="/js/admin-settings-preview-data.js?v=649b33cc"></script>
-  <script src="/js/admin-settings-preview-nav.js?v=2fb2b1ca"></script>
-  <script src="/js/admin-settings-preview-animation.js?v=f69111b6"></script>
-  <script src="/js/admin-settings-preview-render.js?v=c4dabbd4"></script>
-  <script src="/js/admin-settings-preview-controls.js?v=88b618c8"></script>
-  <script src="/js/admin-settings-preview.js?v=20153112"></script>
-  <script src="/js/admin-settings-wallpaper.js?v=e7168e1d"></script>
-  <script src="/js/admin-settings-ai.js?v=509167dc"></script>
-  <script src="/js/admin-settings-backup-ui.js?v=190ef154"></script>
-  <script src="/js/admin-settings-backup.js?v=33b864d8"></script>
-  <script src="/js/admin-settings.js?v=ffd35eeb"></script>
-  <script src="/js/admin-import-export.js?v=b1b28f40"></script>
+  <script src="/js/admin-shared.js?v=aeec8369"></script>
+  <script src="/js/admin-cache.js?v=8e31ef55"></script>
+  <script src="/js/admin-bookmark-list.js?v=7e93e4d3"></script>
+  <script src="/js/admin-pending.js?v=6873bde3"></script>
+  <script src="/js/home-graph-engine.js?v=805c7dfa"></script>
+  <script src="/js/admin-graph.js?v=d130034e"></script>
+  <script src="/js/admin-tabs.js?v=a52bd6f3"></script>
+  <script src="/js/admin-bookmark-privacy.js?v=306f5fdb"></script>
+  <script src="/js/admin.js?v=39f7ce60"></script>
+  <script src="/js/admin-categories.js?v=aa436f47"></script>
+  <script src="/js/admin-bookmarks.js?v=050f96b1"></script>
+  <script src="/js/admin-batch.js?v=db576dfe"></script>
+  <script src="/js/wallpaper-defaults.js?v=b65f42d1"></script>
+  <script src="/js/admin-settings-defaults.js?v=a5b9fa5f"></script>
+  <script src="/js/admin-settings-form.js?v=606c2b8a"></script>
+  <script src="/js/admin-settings-core.js?v=db242f68"></script>
+  <script src="/js/admin-settings-preview-shared.js?v=3d0c2bf4"></script>
+  <script src="/js/admin-settings-preview-data.js?v=3eddb596"></script>
+  <script src="/js/admin-settings-preview-nav.js?v=bb83f239"></script>
+  <script src="/js/admin-settings-preview-animation.js?v=caa22fec"></script>
+  <script src="/js/admin-settings-preview-render.js?v=cd40b868"></script>
+  <script src="/js/admin-settings-preview-controls.js?v=86502359"></script>
+  <script src="/js/admin-settings-preview.js?v=909bf2a1"></script>
+  <script src="/js/admin-settings-wallpaper.js?v=948f7d65"></script>
+  <script src="/js/admin-settings-ai.js?v=e3dc6717"></script>
+  <script src="/js/admin-settings-backup-ui.js?v=68eb553d"></script>
+  <script src="/js/admin-settings-backup.js?v=6673ac41"></script>
+  <script src="/js/admin-settings-sync.js?v=f8804fdc"></script>
+  <script src="/js/admin-settings.js?v=636689c0"></script>
+  <script src="/js/admin-import-export.js?v=443f2c90"></script>
 </body>
 
 </html>
