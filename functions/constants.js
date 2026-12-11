@@ -26,8 +26,8 @@ export const PREVIOUS_SCHEMA_VERSION = 'v12';
 
 // 首页 HTML 缓存版本 - 修改此值会强制刷新首页缓存
 // mmw- 前缀：本 fork 独立缓存键，避免与上游项目共用 KV 时互相污染
-// v50：背景虚化由程度直接控制，0 表示关闭。
-export const HOME_CACHE_VERSION = 'mmw-v50';
+// v51：移除独立设置缓存，失效曾用旧设置或不完整查询结果生成的 HTML。
+export const HOME_CACHE_VERSION = 'mmw-v51';
 
 // 首页 HTML 缓存与 dirty 标记 TTL（6 小时）
 //
